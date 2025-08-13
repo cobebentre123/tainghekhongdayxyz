@@ -1,0 +1,137 @@
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    background: #f5f5f5;
+}
+header {
+    position: sticky;
+    top: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    transition: background 0.3s ease;
+    z-index: 999;
+}
+header.scrolled {
+    background: rgba(0, 0, 0, 0.85);
+}
+header .logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #000;
+}
+header nav ul {
+    display: flex;
+    list-style: none;
+    margin: 0;
+}
+header nav ul li {
+    margin-left: 20px;
+}
+header nav ul li a {
+    text-decoration: none;
+    color: #000;
+    transition: color 0.3s ease;
+}
+header nav ul li a:hover {
+    color: #ff6600;
+}
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 50px;
+    background: #fff;
+}
+.hero-content {
+    max-width: 50%;
+}
+.hero-content h1 {
+    font-size: 2.5rem;
+}
+.hero-content p {
+    margin: 20px 0;
+}
+.btn {
+    padding: 10px 20px;
+    background: #ff6600;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 5px;
+    transition: background 0.3s ease;
+}
+.btn:hover {
+    background: #e65500;
+}
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    padding: 50px;
+    background: #f0f0f0;
+}
+.feature {
+    background: #fff;
+    padding: 20px;
+    text-align: center;
+    border-radius: 10px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.6s ease;
+}
+.feature.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+.gallery {
+    padding: 50px;
+    text-align: center;
+    background: #fff;
+}
+.gallery .main-image img {
+    max-width: 100%;
+    border-radius: 10px;
+}
+.thumbnails {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+.thumbnails img {
+    width: 100px;
+    margin: 0 10px;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: transform 0.3s ease;
+}
+.thumbnails img:hover {
+    transform: scale(1.1);
+}
+footer {
+    padding: 20px;
+    background: #222;
+    color: #fff;
+    text-align: center;
+}
+@media (max-width: 768px) {
+    .features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+@media (max-width: 480px) {
+    nav ul {
+        display: none;
+    }
+    .features {
+        grid-template-columns: 1fr;
+    }
+    .hero {
+        flex-direction: column;
+    }
+    .hero-content, .hero-image {
+        max-width: 100%;
+    }
+}
